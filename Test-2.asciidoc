@@ -1,38 +1,28 @@
-= TS + diff in one block test
+= Highlight lines test
+:source-highlighter: rouge
 
-== A: TypeScript colors, + and - as plain text
+== 1. Added lines only (4..5)
 
-[source,typescript]
+[source,typescript,highlight="4..5"]
 ----
- const site = await prisma.defect({ id: defectId }).site();
--await notifyManager(site.managerId, defect.title);
-+const foremen = await getSiteForemen(site.id);
-+const recipientIds = [site.managerId, ...foremen.map((foreman) => foreman.id)];
-----
-
-== B: TypeScript colors + marked (yellow) added lines
-
-[source,typescript,subs="+quotes"]
-----
-const site = await prisma.defect({ id: defectId }).site();
-#const foremen = await getSiteForemen(site.id);#
-#const recipientIds = [site.managerId, ...foremen.map((foreman) => foreman.id)];#
+ export const notifyDefectCreated = async (defectId: string) => {
+   const defect = await getDefect(defectId);
+-  const recipients = await getSiteManagers(defect.siteId);
++  const foremen = await getSiteForemen(defect.siteId);
++  const recipients = [...foremen, defect.reporterId];
+   await sendPush(recipients, defect);
+ };
 ----
 
-== C: TypeScript colors + Asciidoctor line highlight
+== 2. Removed and added lines (3,4..5)
 
-[source,typescript,highlight="2..3"]
+[source,typescript,highlight="3,4..5"]
 ----
-const site = await prisma.defect({ id: defectId }).site();
-const foremen = await getSiteForemen(site.id);
-const recipientIds = [site.managerId, ...foremen.map((foreman) => foreman.id)];
-----
-
-== D: TypeScript colors + del/ins HTML tags
-
-[source,typescript,subs="+macros"]
-----
-const site = await prisma.defect({ id: defectId }).site();
-pass:[<del>]await notifyManager(site.managerId, defect.title);pass:[</del>]
-pass:[<ins>]const foremen = await getSiteForemen(site.id);pass:[</ins>]
+ export const notifyDefectCreated = async (defectId: string) => {
+   const defect = await getDefect(defectId);
+-  const recipients = await getSiteManagers(defect.siteId);
++  const foremen = await getSiteForemen(defect.siteId);
++  const recipients = [...foremen, defect.reporterId];
+   await sendPush(recipients, defect);
+ };
 ----
