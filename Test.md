@@ -56,7 +56,7 @@
 <details open>
 <summary><code>nest-server/apps/attendance/src/domain/attendance.service.spec.ts</code> · added · +20 −0</summary>
 
-```diff
+```ts
 @@ -0,0 +1,20 @@
 +import { AttendanceDao } from '@attendance/data-access/attendance.dao';
 +import { TimeEntrySource } from '@shared/safety/attendance/attendanceTable.types';
