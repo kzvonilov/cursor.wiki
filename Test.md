@@ -85,7 +85,7 @@
 <details open>
 <summary><code>nest-server/apps/attendance/src/domain/attendance.service.ts</code> · modified · +2 −1</summary>
 
-```diff
+```diff ts
 @@ -9,6 +9,7 @@ import { EnqueueReportJobService } from '@attendance/infrastructure/enqueue-repo
  import { ATTENDANCE_TABLE_EXPORT } from 'apps/reports/contracts/queue';
  import { BackgroundTaskReferenceResponse } from 'apps/reports/contracts/http/types.gen';
@@ -110,7 +110,7 @@
 <details open>
 <summary><code>nest-server/apps/notifications/contracts/events.ts</code> · modified · +11 −0</summary>
 
-```diff
+```ts
 @@ -67,6 +67,7 @@ export enum NotificationEvents {
    WEEKLY_INCOMPLETED_TOOLBOX_REPORT = 'WEEKLY_INCOMPLETED_TOOLBOX_REPORT',
    WEEKLY_INCOMPLETED_TOOLBOX_REPORT_FOREMAN = 'WEEKLY_INCOMPLETED_TOOLBOX_REPORT_FOREMAN',
