@@ -1,12 +1,20 @@
-= Document Title
-:source-highlighter: coderay
+= CSS passthrough test
 
-[%linenums,ruby,highlight=2..5]
+++++
+<style>
+  pre { background: #fff3b0 !important; }
+  .test-mark { color: red; }
+</style>
+++++
+
+[source,typescript]
 ----
-ORDERED_LIST_KEYWORDS = {
-  'loweralpha' => 'a',
-  'lowerroman' => 'i',
-  'upperalpha' => 'A',
-  'upperroman' => 'I',
-}
+ export const notifyDefectCreated = async (defectId: string) => {
+-  const recipients = await getSiteManagers(defectId);
++  const recipients = await getSiteForemen(defectId);
+ };
 ----
+
+++++
+<p style="color: red">If this text is red, inline style works.</p>
+++++
