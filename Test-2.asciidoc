@@ -10,8 +10,11 @@
 
 == TypeScript block
 
-[source,typescript]
+[source,diff,typescript]
 ----
+- import { notifyManager } from './legacy-manager-notify';
++ import { getSiteForemen } from './foremen-resolver';
+
 export async function getSiteForemen(siteId: string) {
   return prisma.employees({ where: { site: { id: siteId }, role: 'FOREMAN' } });
 }
