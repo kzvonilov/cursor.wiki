@@ -1,54 +1,38 @@
-= AsciiDoc render test
+= TS + diff in one block test
 
-== Diff block
+== A: TypeScript colors, + and - as plain text
 
-[source,diff]
+[source,typescript]
 ----
-- import { notifyManager } from './legacy-manager-notify';
-+ import { getSiteForemen } from './foremen-resolver';
-----
-
-== TypeScript block
-
-[source,diff,typescript]
-----
-- import { notifyManager } from './legacy-manager-notify';
-+ import { getSiteForemen } from './foremen-resolver';
-
-export async function getSiteForemen(siteId: string) {
-  return prisma.employees({ where: { site: { id: siteId }, role: 'FOREMAN' } });
-}
+ const site = await prisma.defect({ id: defectId }).site();
+-await notifyManager(site.managerId, defect.title);
++const foremen = await getSiteForemen(site.id);
++const recipientIds = [site.managerId, ...foremen.map((foreman) => foreman.id)];
 ----
 
-== Mermaid block
+== B: TypeScript colors + marked (yellow) added lines
 
-[source,mermaid]
+[source,typescript,subs="+quotes"]
 ----
-flowchart LR
-  PR[Pull request] --> WF[Workflow] --> Agent[Claude agent]
+const site = await prisma.defect({ id: defectId }).site();
+#const foremen = await getSiteForemen(site.id);#
+#const recipientIds = [site.managerId, ...foremen.map((foreman) => foreman.id)];#
 ----
 
-== Collapsed diff (closed by default)
+== C: TypeScript colors + Asciidoctor line highlight
 
-.src/notifications/defect-notifier.ts
-[%collapsible]
-====
-[source,diff]
+[source,typescript,highlight="2..3"]
 ----
-- await notifyManager(site.managerId, defect.title);
-+ const foremen = await getSiteForemen(site.id);
+const site = await prisma.defect({ id: defectId }).site();
+const foremen = await getSiteForemen(site.id);
+const recipientIds = [site.managerId, ...foremen.map((foreman) => foreman.id)];
 ----
-====
 
-== Collapsed diff (open by default)
+== D: TypeScript colors + del/ins HTML tags
 
-.src/notifications/foremen-resolver.ts
-[%collapsible%open]
-====
-[source,diff]
+[source,typescript,subs="+macros"]
 ----
-+ export async function getSiteForemen(siteId: string) {
-+   return prisma.employees({ where: { site: { id: siteId } } });
-+ }
+const site = await prisma.defect({ id: defectId }).site();
+pass:[<del>]await notifyManager(site.managerId, defect.title);pass:[</del>]
+pass:[<ins>]const foremen = await getSiteForemen(site.id);pass:[</ins>]
 ----
-====
