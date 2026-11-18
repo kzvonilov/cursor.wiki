@@ -1,0 +1,51 @@
+= AsciiDoc render test
+
+== Diff block
+
+[source,diff]
+----
+- import { notifyManager } from './legacy-manager-notify';
++ import { getSiteForemen } from './foremen-resolver';
+----
+
+== TypeScript block
+
+[source,typescript]
+----
+export async function getSiteForemen(siteId: string) {
+  return prisma.employees({ where: { site: { id: siteId }, role: 'FOREMAN' } });
+}
+----
+
+== Mermaid block
+
+[source,mermaid]
+----
+flowchart LR
+  PR[Pull request] --> WF[Workflow] --> Agent[Claude agent]
+----
+
+== Collapsed diff (closed by default)
+
+.src/notifications/defect-notifier.ts
+[%collapsible]
+====
+[source,diff]
+----
+- await notifyManager(site.managerId, defect.title);
++ const foremen = await getSiteForemen(site.id);
+----
+====
+
+== Collapsed diff (open by default)
+
+.src/notifications/foremen-resolver.ts
+[%collapsible%open]
+====
+[source,diff]
+----
++ export async function getSiteForemen(siteId: string) {
++   return prisma.employees({ where: { site: { id: siteId } } });
++ }
+----
+====
