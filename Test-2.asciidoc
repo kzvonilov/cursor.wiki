@@ -1,28 +1,9 @@
-= Highlight lines test
-:source-highlighter: rouge
-
-== 1. Added lines only (4..5)
-
-[source,typescript,highlight="4..5"]
+[%linenums,ruby,highlight=2..5]
 ----
- export const notifyDefectCreated = async (defectId: string) => {
-   const defect = await getDefect(defectId);
--  const recipients = await getSiteManagers(defect.siteId);
-+  const foremen = await getSiteForemen(defect.siteId);
-+  const recipients = [...foremen, defect.reporterId];
-   await sendPush(recipients, defect);
- };
-----
-
-== 2. Removed and added lines (3,4..5)
-
-[source,typescript,highlight="3,4..5"]
-----
- export const notifyDefectCreated = async (defectId: string) => {
-   const defect = await getDefect(defectId);
--  const recipients = await getSiteManagers(defect.siteId);
-+  const foremen = await getSiteForemen(defect.siteId);
-+  const recipients = [...foremen, defect.reporterId];
-   await sendPush(recipients, defect);
- };
+ORDERED_LIST_KEYWORDS = {
+  'loweralpha' => 'a',
+  'lowerroman' => 'i',
+  'upperalpha' => 'A',
+  'upperroman' => 'I',
+}
 ----
