@@ -1,4 +1,7 @@
-[%linenums,ruby,highlight=2..5]
+= Document Title
+:source-highlighter: pygments
+
+[,ruby,highlight=2..5]
 ----
 ORDERED_LIST_KEYWORDS = {
   'loweralpha' => 'a',
