@@ -1,5 +1,6 @@
 = Document Title
-:source-highlighter: pygments
+:source-highlighter: rouge
+:docinfo: shared
 
 [,ruby,highlight=2..5]
 ----
